@@ -84,6 +84,7 @@ def login_view(request):
 
 # DASHBOARD
 @login_required
+# If user tries to visit 'accounts/dashboard/driver', the @login_required decorator redirects the user to the login page
 def dashboard_view(request):
 
     if request.user.role == User.Role.OWNER:
@@ -120,6 +121,8 @@ def owner_dashboard(request):
 # LOGOUT
 @login_required
 @require_POST
+    # Ensures this view only runs if the incoming request is a POST request (submitted via a <form method="post"> containing a {% csrf_token %})
+    # If someone tries to type /accounts/logout/ directly into their browser address bar (GET request) or embeds an <img src="/accounts/logout/"> tag on another website to force-logout your users (a CSRF attack), Django rejects it with a 405 Method Not Allowed error.
 def logout_view(request):
     logout(request)
     return redirect('Accounts:login')

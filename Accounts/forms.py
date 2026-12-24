@@ -4,7 +4,11 @@ from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
 
 User = get_user_model()
+    # Dynamically looks up whatever model is set as AUTH_USER_MODEL in your settings.py ('Accounts.User')
+    
+    # Using get_user_model() instead of importing User directly is a Django best practice that keeps your forms reusable
 
+# This RegistrationForm builds the sign-up fields from your User model, checks that the two entered passwords match and meet Django's security rules, and safely hashes the password before saving the new user to the database
 class RegistrationForm(forms.ModelForm):
     password1 = forms.CharField(
         widget = forms.PasswordInput,
@@ -12,7 +16,7 @@ class RegistrationForm(forms.ModelForm):
     )
     
     password2 = forms.CharField(
-        widget = forms.PasswordInput,
+        widget = forms.PasswordInput, # widget = forms.PasswordInput renders <input type="password"> in HTML so typed characters appear as dots (••••••)
         label = "Confirm Password"
     )
     
@@ -21,10 +25,22 @@ class RegistrationForm(forms.ModelForm):
         fields = [
             'first_name',
             'last_name',
+            'username',
             'email',
             'phone_number',
             'role'
         ]
+        
+        help_texts = {
+            'username': None,
+        }
+        
+        # Puts the requirement inside the Username box (disappears when typing)
+        widgets = {
+            'username': forms.TextInput(attrs={
+                'placeholder': 'Letters, digits and @/./+/-/_ only'
+            }),
+        }
        
     # PASSWORD CLEANING & VALIDATION 
     def clean(self):

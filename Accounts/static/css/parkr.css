@@ -103,11 +103,12 @@ button[type="submit"]:hover {
 .auth-page main {
     width: min(100%, 520px);
     margin: auto;
-    padding: 44px;
+    padding: 44px 48px;
     background: var(--white);
     border-radius: 30px;
     box-shadow: var(--shadow);
 }
+
 
 .auth-page main h2 {
     font-size: 2.5rem;
@@ -127,6 +128,26 @@ button[type="submit"]:hover {
 
 .auth-page form p {
     margin-bottom: 18px;
+}
+
+/* Make the 5th field (Role) and Submit button span full width so rows stay balanced */
+/* .auth-page form p:nth-of-type(6), */ 
+    /* Bring the 'Role' field next to 'Phone number' field */
+.auth-page form button {
+    grid-column: 1 / -1;
+}
+
+.auth-page form input:focus::placeholder {
+    color: transparent;
+}
+
+/* Keep validation error lists spanning full width if they appear */
+.auth-page form .errorlist {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-left: 18px;
+    color: #d93025;
+    font-size: 0.85rem;
 }
 
 .auth-page form label {
@@ -170,6 +191,32 @@ button[type="submit"]:hover {
     text-align: center;
     color: var(--grey);
     font-size: 0.8rem;
+}
+
+.register-page main {
+    width: min(100%, 760px);
+    padding: 36px 44px;
+}
+
+.register-page form {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.register-page form p {
+    margin: 0;
+}
+
+.register-page form button,
+.register-page form .errorlist {
+    grid-column: 1 / -1;
+}
+
+/* Hide username placeholder immediately on click */
+.register-page form input:focus::placeholder {
+    color: transparent;
 }
 
 /* =====================================
@@ -390,6 +437,14 @@ button[type="submit"]:hover {
 
     .auth-page main {
         padding: 30px 22px;
+    }
+
+    .auth-page form {
+        grid-template-columns: 1fr; /* Stack back to 1 column on small screens */
+    }
+
+    .register-page form {
+        grid-template-columns: 1fr;
     }
 
     .site-header {
