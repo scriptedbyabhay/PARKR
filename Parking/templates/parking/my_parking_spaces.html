@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARKR | My Parking Spaces</title>
+    <link rel="stylesheet" href="{% static 'css/parkr.css' %}">
+</head>
+<body class="parking-page">
+
+    <header class="site-header">
+        <h1>PARKR</h1>
+        <nav>
+            <a href="{% url 'Accounts:dashboard' %}">Dashboard</a>
+            <a href="{% url 'parking:add_parking_space' %}">Add Space</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>My Parking Spaces</h2>
+        <p>Manage your parking listings, review their details and keep your availability updated.</p>
+
+        {% if messages %}
+            <div id="message-container">
+                {% for message in messages %}
+                    <p class="parking-message">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if parking_spaces %}
+            <div class="parking-grid">
+                {% for space in parking_spaces %}
+                    <div class="parking-card">
+                        <h3>{{ space.title }}</h3>
+                        <p>{{ space.description }}</p>
+                        <p>{{ space.address }}, {{ space.city }} - {{ space.pincode }}</p>
+                        <p>Parking Type: {{ space.get_parking_type_display }}</p>
+                        
+                        <div class="parking-price">
+                            ₹{{ space.hourly_rate }} <span>/ hour</span>
+                        </div>
+
+                        {% if space.is_active %}
+                            <span class="parking-status">Active</span>
+                        {% else %}
+                            <span class="parking-status inactive">Inactive</span>
+                        {% endif %}
+
+                        <div class="parking-card-actions">
+                            <a href="{% url 'parking:update_parking_space' space.pk %}" class="edit-link">
+                                Edit Listing
+                            </a>
+                            <a href="{% url 'parking:delete_parking_space' space.pk %}" class="delete-link">
+                                Delete
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="parking-empty-state">
+                <h3>No Parking Spaces Yet</h3>
+                <p>You haven't listed any parking spaces. Start earning by listing your unused space.</p>
+                <a href="{% url 'parking:add_parking_space' %}" class="parking-back-link">
+                    Add Your First Space →
+                </a>
+            </div>
+        {% endif %}
+    </main>
+
+    {% if messages %}
+        <script>
+            setTimeout(function() {
+                const messageContainer = document.getElementById('message-container');
+                if (messageContainer) {
+                    messageContainer.style.transition = 'opacity 0.5s ease';
+                    messageContainer.style.opacity = '0';
+                    setTimeout(() => messageContainer.remove(), 500);
+                }
+            }, 3000);
+        </script>
+    {% endif %}
+
+</body>
+</html>

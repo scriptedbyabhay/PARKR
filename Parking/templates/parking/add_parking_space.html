@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARKR | Add Parking Space</title>
+    <link rel="stylesheet" href="{% static 'css/parkr.css' %}">
+</head>
+<body class="parking-page">
+
+    <header class="site-header">
+        <h1>PARKR</h1>
+        <nav>
+            <a href="{% url 'Accounts:dashboard' %}">Dashboard</a>
+            <a href="{% url 'parking:my_parking_spaces' %}">My Spaces</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="parking-form-card">
+            <h2>List Your Parking Space</h2>
+            <p>Turn your unused parking space into an earning opportunity. Provide the details below to get started.</p>
+
+            {% if messages %}
+                <div id="message-container">
+                    {% for message in messages %}
+                        <p class="parking-message">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Add Parking Space</button>
+            </form>
+
+            <a href="{% url 'Accounts:dashboard' %}" class="parking-back-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+    </main>
+
+    {% if messages %}
+        <script>
+            setTimeout(function() {
+                const messageContainer = document.getElementById('message-container');
+                if (messageContainer) {
+                    messageContainer.style.transition = 'opacity 0.5s ease';
+                    messageContainer.style.opacity = '0';
+                    setTimeout(() => messageContainer.remove(), 500);
+                }
+            }, 3000);
+        </script>
+    {% endif %}
+
+</body>
+</html>

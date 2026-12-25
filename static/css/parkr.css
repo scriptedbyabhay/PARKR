@@ -471,3 +471,369 @@ button[type="submit"]:hover {
         flex-direction: column;
     }
 }
+
+/* =====================================
+   PARKING APP - GLOBAL PAGE STYLING
+===================================== */
+
+.parking-page {
+    min-height: 100vh;
+    padding: 22px clamp(16px, 4vw, 56px) 0;
+    background:
+        radial-gradient(circle at 90% 5%,
+        rgba(22,139,208,0.08), transparent 28%),
+        var(--background);
+}
+
+.parking-page .site-header {
+    margin-bottom: 48px;
+}
+
+.parking-page main {
+    width: min(100%, 1100px);
+    margin: 0 auto;
+    padding-bottom: 80px;
+}
+
+.parking-page main > h2 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    margin-bottom: 12px;
+}
+
+.parking-page main > p {
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* =====================================
+   PARKING FORMS
+===================================== */
+
+.parking-form-card {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 40px 44px;
+    background: var(--white);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.parking-form-card h2 {
+    margin-top: 0;
+}
+
+.parking-form-card form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    margin-top: 28px;
+}
+
+.parking-form-card form p {
+    margin: 0;
+    min-width: 0;
+}
+
+.parking-form-card form p:nth-child(2),
+.parking-form-card form p:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.parking-form-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+}
+
+.parking-form-card input,
+.parking-form-card textarea,
+.parking-form-card select {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fbfcfd;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.parking-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.parking-form-card input:focus,
+.parking-form-card textarea:focus,
+.parking-form-card select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(22,139,208,0.12);
+}
+
+.parking-form-card button {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.parking-form-card .errorlist {
+    color: #d93025;
+    font-size: 0.82rem;
+    padding-left: 18px;
+}
+
+/* =====================================
+   PARKING LISTINGS
+===================================== */
+
+.parking-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 35px 0;
+}
+
+.parking-card {
+    padding: 30px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.parking-card:hover {
+    transform: translateY(-4px);
+}
+
+.parking-card h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.parking-card p {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+.parking-card .parking-price {
+    margin-top: 8px;
+    color: var(--charcoal);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.parking-card .parking-price span {
+    color: var(--grey);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.parking-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 7px 14px;
+    border-radius: 50px;
+    background: rgba(22,163,106,0.1);
+    color: #168653;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+.parking-status.inactive {
+    background: rgba(217,48,37,0.1);
+    color: #d93025;
+}
+
+.parking-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.parking-card-actions a,
+.parking-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    transition: 0.2s ease;
+}
+
+.parking-card-actions .edit-link {
+    background: rgba(22,139,208,0.1);
+    color: var(--blue-dark);
+}
+
+.parking-card-actions .delete-link {
+    background: rgba(217,48,37,0.08);
+    color: #d93025;
+}
+
+.parking-card-actions a:hover {
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   EMPTY STATE
+===================================== */
+
+.parking-empty-state {
+    padding: 55px 25px;
+    margin: 35px 0;
+    text-align: center;
+    background: white;
+    border: 1px dashed #d8e0e6;
+    border-radius: var(--radius);
+}
+
+.parking-empty-state h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.parking-empty-state p {
+    color: var(--grey);
+    line-height: 1.7;
+}
+
+/* =====================================
+   DELETE CONFIRMATION
+===================================== */
+
+.delete-confirm-card {
+    max-width: 650px;
+    margin: 70px auto;
+    padding: 48px;
+    text-align: center;
+    background: white;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.delete-confirm-card h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.delete-confirm-card p {
+    color: var(--grey);
+    line-height: 1.8;
+}
+
+.delete-confirm-card strong {
+    color: var(--charcoal);
+}
+
+.delete-confirm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.delete-confirm-actions button {
+    background: #d93025;
+    color: white;
+}
+
+.delete-confirm-actions .cancel-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: #f0f1f2;
+    color: var(--charcoal);
+    font-weight: 800;
+}
+
+/* =====================================
+   DJANGO MESSAGES
+===================================== */
+
+.parking-message {
+    padding: 15px 20px;
+    margin: 18px 0;
+    border-radius: 13px;
+    background: rgba(22,163,106,0.1);
+    color: #168653;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* =====================================
+   SECONDARY ACTIONS
+===================================== */
+
+.parking-back-link {
+    display: inline-block;
+    margin-top: 22px;
+    font-weight: 800;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 767px) {
+
+    .parking-page .site-header {
+        margin-bottom: 32px;
+    }
+
+    .parking-form-card {
+        padding: 28px 22px;
+    }
+
+    .parking-form-card form {
+        grid-template-columns: 1fr;
+    }
+
+    .parking-form-card form p,
+    .parking-form-card form p:nth-child(2),
+    .parking-form-card form p:nth-child(3) {
+        grid-column: 1 / -1;
+    }
+
+    .parking-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .parking-card {
+        padding: 24px;
+    }
+
+    .delete-confirm-card {
+        padding: 32px 22px;
+        margin: 35px auto;
+    }
+
+    .delete-confirm-actions {
+        flex-direction: column;
+    }
+
+    .delete-confirm-actions button,
+    .delete-confirm-actions .cancel-link {
+        width: 100%;
+    }
+}

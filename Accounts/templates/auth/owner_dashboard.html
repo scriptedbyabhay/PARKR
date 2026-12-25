@@ -18,7 +18,7 @@
 
         <nav>
             <a href="#">Home</a>
-            <a href="#">My Parking Spaces</a>
+            <a href="{% url 'parking:my_parking_spaces' %}">My Parking Spaces</a>
             <a href="#">Booking Requests</a>
             <a href="#">Earnings</a>
         </nav>
@@ -32,13 +32,21 @@
         <section>
             <h3>List a Parking Space</h3>
             <p>Make your unused parking space available for rent.</p>
-            <button type="button">Add Parking Space</button>
+            <button type="button">
+            <a href='{% url 'parking:add_parking_space' %}'>
+                Add Parking Space
+            </a>
+            </button>
         </section>
 
         <section>
             <h3>My Parking Spaces</h3>
             <p>View and manage your existing listings.</p>
-            <button type="button">Manage Listings</button>
+            <button type="button">
+            <a href='{% url 'parking:my_parking_spaces' %}'>
+                Manage Listings
+            </a>
+            </button>
         </section>
 
         <section>

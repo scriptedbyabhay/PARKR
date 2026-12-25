@@ -21,4 +21,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls), # Leads to Django's built-in admin panel
     path('accounts/', include('Accounts.urls')), # If the URL has 'accounts/' in it, it leads the request to urls.py in 'Accounts'
+    path('parking/', include('Parking.urls')), 
 ]

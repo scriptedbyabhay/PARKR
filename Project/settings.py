@@ -29,7 +29,8 @@ ALLOWED_HOSTS = []
 
 # Application definition
 INSTALLED_APPS = [
-    'Accounts.apps.AccountsConfig',  # App Registration
+    'Accounts.apps.AccountsConfig',  # Accounts (Driver/Owner) Sign-Up/Sign-In Functionality Registration
+    'Parking.apps.ParkingConfig', # Parking Functionality Registration
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -115,7 +116,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-STATICFIC_DIRS = [
+STATICFILES_DIRS = [
     BASE_DIR/'static'
 ]
 

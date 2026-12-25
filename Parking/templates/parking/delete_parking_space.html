@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARKR | Delete Parking Space</title>
+    <link rel="stylesheet" href="{% static 'css/parkr.css' %}">
+</head>
+<body class="parking-page">
+
+    <header class="site-header">
+        <h1>PARKR</h1>
+        <nav>
+            <a href="{% url 'Accounts:dashboard' %}">Dashboard</a>
+            <a href="{% url 'parking:my_parking_spaces' %}">My Spaces</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="delete-confirm-card">
+            <h2>Delete Parking Space?</h2>
+            <p>
+                Are you sure you want to delete <strong>{{ parking_space.title }}</strong>?
+            </p>
+
+            <form method="POST" class="delete-confirm-actions">
+                {% csrf_token %}
+                <button type="submit">Yes, Delete Listing</button>
+                <a href="{% url 'parking:my_parking_spaces' %}" class="cancel-link">
+                    Cancel
+                </a>
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>
